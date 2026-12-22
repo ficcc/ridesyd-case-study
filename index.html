@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RideSyd — Case study</title>
+<style>
+  :root{
+    --aqua:#0B7580; --aqua-c:#C4ECEF; --navy:#0B2233; --slate:#3E5462;
+    --concrete:#EEF2F1; --lane:#B5C7C9; --flag-red:#D7262E; --flag-yellow:#FFC70F;
+    --train:#F6891F; --metro:#168388; --lr:#EE343F; --bus:#00B5EF; --ferry:#5AB031; --coach:#742282;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font:17px/1.6 Roboto,"Segoe UI",system-ui,sans-serif;color:var(--navy);background:var(--concrete);font-variant-numeric:tabular-nums}
+  a{color:var(--aqua)}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+  header.hero{background:var(--aqua);color:#fff;padding:72px 0 56px}
+  .hero .wrap{display:grid;grid-template-columns:120px 1fr;gap:32px;align-items:center}
+  .hero img{width:120px;height:120px;border-radius:26px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .eyebrow{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--aqua-c);margin:0 0 8px}
+  h1{font-size:clamp(34px,6vw,54px);line-height:1.1;margin:0 0 12px;font-weight:800;letter-spacing:-.5px}
+  .hero p.lede{margin:0;font-size:19px;color:#E6F6F7;max-width:560px}
+  .modes{display:flex;height:6px}
+  .modes i{flex:1}
+  .facts{background:#fff;border-bottom:1px solid var(--lane)}
+  .facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-top:20px;padding-bottom:20px}
+  .facts dt{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);font-weight:700}
+  .facts dd{margin:2px 0 0;font-weight:700}
+  section{padding:56px 0 8px}
+  h2{font-size:28px;line-height:1.2;margin:0 0 16px;font-weight:800;letter-spacing:-.3px}
+  h2 .n{color:var(--aqua);margin-right:10px}
+  h3{font-size:18px;margin:28px 0 6px}
+  p{margin:0 0 16px;max-width:68ch}
+  .pull{background:var(--aqua-c);color:#02353A;padding:20px 24px;border-radius:16px;font-size:20px;font-weight:700;line-height:1.4;margin:24px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0}
+  .card{background:#fff;border-radius:16px;padding:20px;border:1px solid var(--lane)}
+  .card h3{margin-top:0}
+  .card p{margin:0;font-size:15.5px}
+  .tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--aqua-c);color:#02353A;margin-bottom:8px}
+  .tag.warn{background:#FFF1BF;color:#3D2E00}
+  table{border-collapse:collapse;width:100%;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--lane);font-size:15.5px}
+  th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--lane);vertical-align:top}
+  th{background:var(--aqua-c);color:#02353A;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  tr:last-child td{border-bottom:0}
+  .swatches{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+  .sw{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--lane);border-radius:999px;padding:6px 14px 6px 6px;font-size:14px;font-weight:600}
+  .sw b{width:22px;height:22px;border-radius:50%;display:block}
+  .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:24px 0}
+  .stat div{background:var(--navy);color:#fff;border-radius:16px;padding:18px}
+  .stat strong{display:block;font-size:34px;line-height:1;font-weight:800;color:var(--flag-yellow)}
+  .stat span{font-size:14px;color:#CDEBEE}
+  ul{padding-left:20px;max-width:68ch}
+  li{margin-bottom:6px}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+  .flow span{background:#fff;border:1px solid var(--lane);border-radius:12px;padding:8px 14px;font-weight:600;font-size:15px}
+  .flow em{font-style:normal;color:var(--aqua);font-weight:800}
+  footer{margin-top:64px;background:var(--navy);color:#CDEBEE;padding:32px 0;font-size:14px}
+  footer p{max-width:none;margin:0 0 6px}
+  @media (max-width:640px){
+    .hero .wrap{grid-template-columns:1fr}
+    .facts .wrap{grid-template-columns:1fr 1fr}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img src="assets/icon.png" alt="RideSyd app icon">
+    <div>
+      <h1>RideSyd: a case study</h1>
+      <p class="lede">A live public transport app for Sydney: trains, metro, light rail, buses and ferries, with a map that looks alive and a trip planner that lets the rider stay in charge.</p>
+    </div>
+  </div>
+</header>
+<div class="modes" aria-hidden="true"><i style="background:var(--train)"></i><i style="background:var(--metro)"></i><i style="background:var(--lr)"></i><i style="background:var(--bus)"></i><i style="background:var(--coach)"></i><i style="background:var(--ferry)"></i></div>
+
+<div class="facts">
+  <dl class="wrap" style="margin-top:0;margin-bottom:0">
+    <div><dt>Platform</dt><dd>Android and web (Flutter)</dd></div>
+    <div><dt>Backend</dt><dd>Supabase Edge Functions</dd></div>
+    <div><dt>Data</dt><dd>Transport for NSW Open Data</dd></div>
+    <div><dt>Build time</dt><dd>About 6 weeks, 15 days with commits</dd></div>
+  </dl>
+</div>
+
+<main class="wrap">
+
+<section>
+  <h2><span class="n">01</span>The problem</h2>
+  <p>Existing Sydney transport apps make you go and look. You open them, search, scroll, then work out what to do. My brief for RideSyd was the opposite: the phone should answer the question a rider actually has, which is <em>when does mine leave, where is it now, and what do I do next?</em></p>
+  <div class="pull">Two riders matter equally: the one on the platform with one hand free, and the one at a desk comparing ways to get somewhere.</div>
+  <p>That split shaped everything. On the move, the answer has to be readable in a glance, in daylight, on mobile data, often for just a few seconds. Planning has time to read, but still wants control over the trip.</p>
+</section>
+
+<section>
+  <h2><span class="n">02</span>Goals and anti-goals</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">Goal</span><h3>Glanceable answers</h3><p>The next departure or next step is readable before anything else on the screen.</p></div>
+    <div class="card"><span class="tag">Goal</span><h3>A lively live map</h3><p>Vehicles drawn as small 3D models of their own kind, moving smoothly between position reports instead of jumping.</p></div>
+    <div class="card"><span class="tag">Goal</span><h3>Rider in control</h3><p>Choose when to leave or arrive, swap any leg, pick change stations, plan to a dropped pin.</p></div>
+  </div>
+  <p>The anti-goals were written down early, because they define failure even when the app technically works:</p>
+  <ul>
+    <li><strong>Notification spam.</strong> The phone speaks up only for reminders the rider set.</li>
+    <li><strong>Wrong alerts.</strong> Say plainly when something is timetabled, late, cancelled or out of date. Never dress a guess as a fact.</li>
+    <li><strong>Laggy animation and battery drain.</strong> Nothing animates or polls while off screen.</li>
+    <li><strong>Feeling watched.</strong> No tracking, and the rider's position never goes in a URL.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">03</span>What was built</h2>
+  <div class="grid">
+    <div class="card"><h3>Stops tab</h3><p>Search stops, stations, wharves and places. Saved trips as swipe cards with live countdowns, sorted into folders. “Near you” as a list or small map.</p></div>
+    <div class="card"><h3>Stop page</h3><p>Next departures that refresh while on screen, service notices, crowding where the feed gives it, and a small live map of vehicles heading in.</p></div>
+    <div class="card"><h3>Map tab</h3><p>Every live vehicle, a “Showing” control by kind of transport, a side panel with location and compass.</p></div>
+    <div class="card"><h3>Trip planner</h3><p>From your position, a stop or a map spot, to a place, a stop or a long-press dropped pin named after its street. Leave-at or arrive-by, swap any leg, adjust change stations, step-by-step guide.</p></div>
+    <div class="card"><h3>Service and vehicle</h3><p>The stops a service calls at, and a running vehicle’s timetable with a where-it-is marker.</p></div>
+    <div class="card"><h3>Reminders</h3><p>“Nearly here” and “get off” local notifications for a ride, with an opt-out in Settings.</p></div>
+    <div class="card"><h3>Walking and live motion</h3><p>Trips and saved-trip countdowns allow for the walk to the stop. Vehicles glide along their route and turn grey when reports stop.</p></div>
+    <div class="card"><h3>On the web</h3><p>A website at <a href="https://ridesyd.web.app">ridesyd.web.app</a>, with a desktop layout that puts a panel beside the map.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">04</span>Design: a surf club, not a spreadsheet</h2>
+  <p>Most transit apps look like timetables. RideSyd borrows from Sydney’s surf clubs and ocean pools: aqua slabs, lane-rope dividers, sun-bleached concrete, and a patrol flag that means “live-tracked”. It reads as designed rather than generic, and it gives the app a sense of place.</p>
+  <div class="swatches">
+    <div class="sw"><b style="background:#0B7580"></b>Shell aqua</div>
+    <div class="sw"><b style="background:#0B2233"></b>Harbour navy</div>
+    <div class="sw"><b style="background:#EEF2F1;border:1px solid #B5C7C9"></b>Sunbleached concrete</div>
+    <div class="sw"><b style="background:#D7262E"></b>Flag red</div>
+    <div class="sw"><b style="background:#FFC70F"></b>Flag yellow</div>
+  </div>
+  <p>Line and mode colours stay the official Transport for NSW ones, because they are how riders already recognise services:</p>
+  <div class="swatches">
+    <div class="sw"><b style="background:var(--train)"></b>Train</div>
+    <div class="sw"><b style="background:var(--metro)"></b>Metro</div>
+    <div class="sw"><b style="background:var(--lr)"></b>Light rail</div>
+    <div class="sw"><b style="background:var(--bus)"></b>Bus</div>
+    <div class="sw"><b style="background:var(--coach)"></b>Coach</div>
+    <div class="sw"><b style="background:var(--ferry)"></b>Ferry</div>
+  </div>
+  <h3>Accessibility as a rule, not a pass at the end</h3>
+  <ul>
+    <li>Status is never carried by colour alone: late, early and cancelled are also written out.</li>
+    <li>System text size and “remove animations” are honoured. Text at 200% scale must not clip times or buttons on a 360 dp screen.</li>
+    <li>Touch targets are at least 48 dp. Icon-only buttons have tooltips and screen-reader labels.</li>
+    <li>Light and dark themes were both designed, with their own night palette.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">05</span>How it works</h2>
+  <div class="flow">
+    <span>RideSyd app (Flutter)</span><em>→</em>
+    <span>Supabase Edge Functions (Deno)</span><em>→</em>
+    <span>Transport for NSW Open Data</span>
+  </div>
+  <p>The app never holds the Transport for NSW key. A small set of server functions (departures, trips, vehicles, alerts, stop search and others) sits in between and keeps the secret. The same layer decides which map to use, so the map can change without an app update.</p>
+  <p>Maps are drawn with MapLibre from OpenFreeMap styles (light, dark, detailed), with a Protomaps file of the Sydney region as a backup. An early build used a different map library and fallback; the move to MapLibre was one of the larger reworks.</p>
+</section>
+
+<section>
+  <h2><span class="n">06</span>How the work ran</h2>
+  <p>I ran this project through a deliberately structured process: I made the product decisions and directed AI coding assistants that built from my designs and plans.</p>
+  <table>
+    <tr><th>Stage</th><th>What happened</th></tr>
+    <tr><td>Design first</td><td>I started features as written designs and marked which decisions were mine. 18 designs and 27 implementation plans sit in the repository.</td></tr>
+    <tr><td>Plans, then tests</td><td>Each task followed the same loop: write a failing test, watch it fail, make the change, watch it pass, run the full check, commit. One commit per task.</td></tr>
+    <tr><td>Reports</td><td>Each batch of work came back with a written report saying what went wrong as well as what went right.</td></tr>
+    <tr><td>Review</td><td>Work was reviewed before I accepted it. See below.</td></tr>
+  </table>
+
+  <h3>What the review caught</h3>
+  <p>Passing tests were not enough. The review found real behaviour bugs that the builder’s tests had missed, which I had fixed before accepting the work:</p>
+  <ul>
+    <li><strong>Frozen countdowns.</strong> Switching between two trip chips caused the outgoing cards to pause the shared live previews, so countdowns stopped updating until the rider left the tab.</li>
+    <li><strong>Departures refreshing every two minutes, not one.</strong> Each answer was timed when it arrived, so on the next minute it looked 59 seconds old and was skipped.</li>
+    <li><strong>Wrong re-plan after swapping a leg to a dropped pin.</strong> The new search aimed at a name the server had made up, which a search cannot use.</li>
+  </ul>
+  <p>Each fix came with a test that fails without it.</p>
+</section>
+
+<section>
+  <h2><span class="n">07</span>By the numbers</h2>
+  <div class="stat">
+    <div><strong>~6 wks</strong><span>start to current state</span></div>
+    <div><strong>15</strong><span>days with commits</span></div>
+    <div><strong>356</strong><span>commits, all branches</span></div>
+    <div><strong>~26k</strong><span>lines of app code</span></div>
+    <div><strong>1,247</strong><span>app tests, latest report</span></div>
+    <div><strong>262</strong><span>server tests, latest report</span></div>
+  </div>
+  <p>Work came in bursts rather than evenly: the foundation and live map first, then trip customisation, then polish, live vehicle motion and the web version. The newest figures include the desktop web branch, which is not merged into the main branch yet.</p>
+</section>
+
+<section>
+  <h2><span class="n">08</span>Honest limits</h2>
+  <p>A case study is only useful if it says what it doesn’t know.</p>
+  <ul>
+    <li><strong>No user research, reviews or usage numbers exist yet.</strong> Nothing here claims the design is validated by riders.</li>
+    <li><strong>One test phone.</strong> I have tried the Android app only on my own Pixel.</li>
+    <li><strong>Not on Google Play yet.</strong> A closed test is the goal. Store work (signing, privacy policy, listing, testers) was deliberately deferred until the app itself felt finished.</li>
+    <li><strong>Not built:</strong> an iPhone release, accounts and syncing between phones, habit learning, step-free trips, Opal fares, time-to-leave, home-screen widgets.</li>
+    <li><strong>Not affiliated with Transport for NSW.</strong> The app uses their open data and mode colours, but never their logos.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">09</span>What I’d do next</h2>
+  <ol>
+    <li>Run the app on more than one device and finish the on-phone checklists from each report.</li>
+    <li>Put it in front of a few real riders, on a platform, and watch what they do in the first ten seconds.</li>
+    <li>Ship the Google Play closed test, then iPhone from the same codebase.</li>
+    <li>Build time-to-leave and step-free trips, the two features most likely to change a rider’s day.</li>
+  </ol>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>RideSyd</strong> · case study</p>
+    <p>Figures come from the project’s own repository, design documents and review reports. Timing is given as durations, not calendar dates.</p>
+  </div>
+</footer>
+
+</body>
+</html>
