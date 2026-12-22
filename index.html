@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RideSyd — Case study</title>
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta property="og:title" content="RideSyd: a case study">
+<meta property="og:image" content="https://ficcc.github.io/ridesyd-case-study/assets/icon.png">
 <style>
   :root{
     --aqua:#0B7580; --aqua-c:#C4ECEF; --navy:#0B2233; --slate:#3E5462;
@@ -61,7 +65,41 @@
     .hero .wrap{grid-template-columns:1fr}
     .facts .wrap{grid-template-columns:1fr 1fr}
   }
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  /* top bar */
+  .bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--lane)}
+  .bar .wrap{display:flex;align-items:center;gap:12px;padding-top:8px;padding-bottom:8px}
+  .bar img{width:32px;height:32px;border-radius:8px}
+  .bar nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+  .bar nav a,.btn{font:600 14px/1 Roboto,"Segoe UI",system-ui,sans-serif;text-decoration:none;color:var(--slate);padding:10px 12px;border-radius:999px;white-space:nowrap;border:0;background:none;cursor:pointer}
+  .bar nav a.on{background:var(--aqua-c);color:#02353A}
+  .bar .btn{border:1px solid var(--lane);color:inherit}
+  .progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--flag-red)}
+  section{scroll-margin-top:56px}
+  .cta{display:inline-block;margin-top:20px;background:#fff;color:#02353A;font-weight:800;text-decoration:none;padding:12px 20px;border-radius:12px}
+  /* rider switch */
+  .switch{display:flex;gap:8px;margin:20px 0 0}
+  .switch button{font:700 15px/1 inherit;font-family:inherit;padding:12px 18px;min-height:48px;border-radius:999px;border:1px solid var(--lane);background:#fff;color:var(--navy);cursor:pointer}
+  .switch button[aria-pressed="true"]{background:var(--aqua);border-color:var(--aqua);color:#fff}
+  .pull{margin-top:12px}
+  /* clickable bugs */
+  details{background:#fff;border:1px solid var(--lane);border-radius:14px;padding:0 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:800;padding:14px 0}
+  details p{font-size:15.5px}
+  .card{transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(11,34,51,.12)}
+  :focus-visible{outline:3px solid var(--flag-yellow);outline-offset:2px}
+  /* night */
+  [data-theme="dark"] body{background:#07141E;color:#E3EEF0}
+  [data-theme="dark"] :is(.bar,.facts,.card,.sw,table,details,.switch button){background:#142836;color:#E3EEF0;border-color:#29404F}
+  [data-theme="dark"] :is(th,td){border-color:#29404F}
+  [data-theme="dark"] :is(th,.pull,.bar nav a.on){background:#113A44;color:#E3EEF0}
+  [data-theme="dark"] :is(.facts dt,.bar nav a:not(.on)){color:#A2B6BF}
+  [data-theme="dark"] :is(a,h2 .n){color:#5ECDD5}
+  [data-theme="dark"] .switch button[aria-pressed="true"]{background:#0B7580;color:#fff}
+  [data-theme="dark"] .stat div{background:#142836}
+  [data-theme="dark"] a.cta{color:#02353A}
+  @media print{.bar,.switch{display:none}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -72,6 +110,7 @@
     <div>
       <h1>RideSyd: a case study</h1>
       <p class="lede">A live public transport app for Sydney: trains, metro, light rail, buses and ferries, with a map that looks alive and a trip planner that lets the rider stay in charge.</p>
+      <a class="cta" href="RideSyd-case-study-slides.pdf">View the slides (PDF)</a>
     </div>
   </div>
 </header>
@@ -86,12 +125,27 @@
   </dl>
 </div>
 
+<div class="bar">
+  <div class="wrap">
+    <img src="assets/icon.png" alt="">
+    <nav aria-label="Sections">
+      <a href="#s1">Problem</a><a href="#s2">Goals</a><a href="#s3">Built</a><a href="#s4">Design</a><a href="#s5">Tech</a><a href="#s6">Process</a><a href="#s7">Numbers</a><a href="#s8">Limits</a><a href="#s9">Next</a>
+    </nav>
+    <button class="btn" id="theme" type="button" hidden>Night</button>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</div>
+
 <main class="wrap">
 
 <section>
   <h2><span class="n">01</span>The problem</h2>
   <p>Existing Sydney transport apps make you go and look. You open them, search, scroll, then work out what to do. My brief for RideSyd was the opposite: the phone should answer the question a rider actually has, which is <em>when does mine leave, where is it now, and what do I do next?</em></p>
-  <div class="pull">Two riders matter equally: the one on the platform with one hand free, and the one at a desk comparing ways to get somewhere.</div>
+  <div class="switch" role="group" aria-label="Choose a rider" hidden>
+    <button type="button" aria-pressed="false" data-say="On the platform, one hand free: when does mine leave, where is it, what do I do next? The answer has to be readable in a glance.">On the move</button>
+    <button type="button" aria-pressed="false" data-say="At a desk before leaving, with time to read: compare ways to get there, pick the change stations, swap a service, drop a pin.">Planning</button>
+  </div>
+  <div class="pull" aria-live="polite">Two riders matter equally: the one on the platform with one hand free, and the one at a desk comparing ways to get somewhere.</div>
   <p>That split shaped everything. On the move, the answer has to be readable in a glance, in daylight, on mobile data, often for just a few seconds. Planning has time to read, but still wants control over the trip.</p>
 </section>
 
@@ -177,11 +231,9 @@
 
   <h3>What the review caught</h3>
   <p>Passing tests were not enough. The review found real behaviour bugs that the builder’s tests had missed, which I had fixed before accepting the work:</p>
-  <ul>
-    <li><strong>Frozen countdowns.</strong> Switching between two trip chips caused the outgoing cards to pause the shared live previews, so countdowns stopped updating until the rider left the tab.</li>
-    <li><strong>Departures refreshing every two minutes, not one.</strong> Each answer was timed when it arrived, so on the next minute it looked 59 seconds old and was skipped.</li>
-    <li><strong>Wrong re-plan after swapping a leg to a dropped pin.</strong> The new search aimed at a name the server had made up, which a search cannot use.</li>
-  </ul>
+  <details><summary>Frozen countdowns</summary><p>Switching between two trip chips caused the outgoing cards to pause the shared live previews, so countdowns stopped updating until the rider left the tab.</p></details>
+  <details><summary>Departures refreshing every two minutes, not one</summary><p>Each answer was timed when it arrived, so on the next minute it looked 59 seconds old and was skipped.</p></details>
+  <details><summary>Wrong re-plan after swapping a leg to a dropped pin</summary><p>The new search aimed at a name the server had made up, which a search cannot use.</p></details>
   <p>Each fix came with a test that fails without it.</p>
 </section>
 
@@ -228,6 +280,69 @@
     <p>Figures come from the project’s own repository, design documents and review reports. Timing is given as durations, not calendar dates.</p>
   </div>
 </footer>
+
+<script>
+(function(){
+  var root = document.documentElement, $$ = function(s){ return [].slice.call(document.querySelectorAll(s)); };
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var sections = $$('main section'), links = $$('.bar nav a'), bar = document.querySelector('.progress'), current;
+  sections.forEach(function(s, i){ s.id = 's' + (i + 1); });
+  function onScroll(){
+    var max = root.scrollHeight - innerHeight;
+    bar.style.width = (max ? scrollY / max * 100 : 0) + '%';
+    var on = -1;
+    sections.forEach(function(s, i){ if (s.getBoundingClientRect().top < innerHeight * .4) on = i; });
+    if (max - scrollY < 4) on = sections.length - 1;
+    if (on === current) return;
+    current = on;
+    if (on < 0) links[0].parentNode.scrollLeft = 0;
+    links.forEach(function(a, i){
+      a.classList.toggle('on', i === on);
+      if (i === on) a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.offsetLeft - 40;
+    });
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  var theme = document.getElementById('theme');
+  function setTheme(dark){
+    root.dataset.theme = dark ? 'dark' : 'light';
+    theme.textContent = dark ? 'Day' : 'Night';
+    theme.setAttribute('aria-label', dark ? 'Switch to day colours' : 'Switch to night colours');
+  }
+  setTheme(matchMedia('(prefers-color-scheme: dark)').matches);
+  theme.hidden = false;
+  theme.onclick = function(){ setTheme(root.dataset.theme !== 'dark'); };
+
+  var group = document.querySelector('.switch'), say = document.querySelector('.pull');
+  group.hidden = false;
+  $$('.switch button').forEach(function(b){
+    b.onclick = function(){
+      $$('.switch button').forEach(function(o){ o.setAttribute('aria-pressed', o === b); });
+      say.textContent = b.dataset.say;
+    };
+  });
+
+  if (!still && 'IntersectionObserver' in window) {
+    var seen = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        seen.unobserve(e.target);
+        var el = e.target, full = el.textContent, end = +full.replace(/[^0-9]/g, ''), start;
+        requestAnimationFrame(function step(t){
+          start = start || t;
+          var p = Math.min(1, (t - start) / 900);
+          el.textContent = p < 1 ? full.replace(/[0-9][0-9,]*/, Math.round(end * p).toLocaleString('en-AU')) : full;
+          if (p < 1) requestAnimationFrame(step);
+        });
+      });
+    }, {threshold: .6});
+    $$('.stat strong').forEach(function(el){ seen.observe(el); });
+  }
+})();
+</script>
 
 </body>
 </html>
