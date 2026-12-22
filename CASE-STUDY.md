@@ -39,7 +39,7 @@ Failure, even if the app works: notification spam, wrong alerts, lag and battery
 
 ![Desktop layout](assets/desktop.jpg)
 
-*Screens from the web version. Map data © OpenStreetMap contributors, via OpenFreeMap.*
+*Phone screens from the Android app on my Pixel; desktop screen from the web version. Map data © OpenStreetMap contributors, via OpenFreeMap.*
 
 ## Design: the split-flap concourse
 
