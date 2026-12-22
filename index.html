@@ -98,6 +98,14 @@
   [data-theme="dark"] .switch button[aria-pressed="true"]{background:#0B7580;color:#fff}
   [data-theme="dark"] .stat div{background:#142836}
   [data-theme="dark"] a.cta{color:#02353A}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:16px 0}
+  .shots figure{margin:0}
+  .shots img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--lane)}
+  .shots .wide{grid-column:1/-1}
+  .shots figcaption{font-size:14px;font-weight:600;margin-top:8px;text-align:center}
+  .shots figure:not(.wide){max-width:300px;width:100%;justify-self:center}
+  .credit{font-size:13px;max-width:none}
+  [data-theme="dark"] .shots img{border-color:#29404F}
   @media print{.bar,.switch{display:none}}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
 </style>
@@ -177,17 +185,25 @@
     <div class="card"><h3>Walking and live motion</h3><p>Trips and saved-trip countdowns allow for the walk to the stop. Vehicles glide along their route and turn grey when reports stop.</p></div>
     <div class="card"><h3>On the web</h3><p>A website at <a href="https://ridesyd.web.app">ridesyd.web.app</a>, with a desktop layout that puts a panel beside the map.</p></div>
   </div>
+  <h3>Screens from the web version</h3>
+  <div class="shots">
+    <figure><img src="assets/live-map.jpg" width="375" height="812" loading="lazy" alt="Live map of central Sydney in 3D with buses and a light rail tram labelled by route"><figcaption>The live map</figcaption></figure>
+    <figure><img src="assets/stop-page.jpg" width="375" height="812" loading="lazy" alt="Circular Quay stop page: a small map, a service notice and next departures with countdowns"><figcaption>A stop’s departure board</figcaption></figure>
+    <figure class="wide"><img src="assets/desktop.jpg" width="773" height="483" loading="lazy" alt="Desktop layout with a navigation rail, the Stops panel and a map of Sydney"><figcaption>The desktop layout</figcaption></figure>
+  </div>
+  <p class="credit">Map data © OpenStreetMap contributors, via OpenFreeMap. Transport data from Transport for NSW Open Data.</p>
 </section>
 
 <section>
-  <h2><span class="n">04</span>Design: a surf club, not a spreadsheet</h2>
-  <p>Most transit apps look like timetables. RideSyd borrows from Sydney’s surf clubs and ocean pools: aqua slabs, lane-rope dividers, sun-bleached concrete, and a patrol flag that means “live-tracked”. It reads as designed rather than generic, and it gives the app a sense of place.</p>
+  <h2><span class="n">04</span>Design: the split-flap concourse</h2>
+  <p>RideSyd reads like the departure board on a station concourse. Times sit in flap cells in a column that never moves, one solid rule boxes each group of rows, and colour is held back so that a delay stands out.</p>
+  <p>It did not start there. My first redesign borrowed from Sydney’s surf clubs and ocean pools; I later replaced it with the board, which suits riders reading at a glance, one-handed, in sun or at night.</p>
   <div class="swatches">
-    <div class="sw"><b style="background:#0B7580"></b>Shell aqua</div>
-    <div class="sw"><b style="background:#0B2233"></b>Harbour navy</div>
-    <div class="sw"><b style="background:#EEF2F1;border:1px solid #B5C7C9"></b>Sunbleached concrete</div>
-    <div class="sw"><b style="background:#D7262E"></b>Flag red</div>
-    <div class="sw"><b style="background:#FFC70F"></b>Flag yellow</div>
+    <div class="sw"><b style="background:#121417"></b>Departure ink</div>
+    <div class="sw"><b style="background:#E9ECEF;border:1px solid #B5C7C9"></b>Concourse steel</div>
+    <div class="sw"><b style="background:#3A4048"></b>Flap graphite</div>
+    <div class="sw"><b style="background:#FFB000"></b>Delay amber</div>
+    <div class="sw"><b style="background:#8E1016"></b>Cancelled red</div>
   </div>
   <p>Line and mode colours stay the official Transport for NSW ones, because they are how riders already recognise services:</p>
   <div class="swatches">
@@ -203,7 +219,8 @@
     <li>Status is never carried by colour alone: late, early and cancelled are also written out.</li>
     <li>System text size and “remove animations” are honoured. Text at 200% scale must not clip times or buttons on a 360 dp screen.</li>
     <li>Touch targets are at least 48 dp. Icon-only buttons have tooltips and screen-reader labels.</li>
-    <li>Light and dark themes were both designed, with their own night palette.</li>
+    <li>Three themes (light, dark and high contrast) plus an Easy view with larger text.</li>
+    <li>Set in Atkinson Hyperlegible Next, with no text a rider reads smaller than 16.</li>
   </ul>
 </section>
 
